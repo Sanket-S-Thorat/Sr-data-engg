@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Senior Data Engineer — Course Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#05080f;--surface:#0f172a;--surface2:#0a101c;--surface3:#111827;
+    --border:#1e293b;--muted:#64748b;--text:#e2e8f0;--text2:#94a3b8;--text3:#cbd5e1;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Source Code Pro','Courier New',monospace;min-height:100vh;padding:2rem 1rem 4rem}
+  .wrap{max-width:980px;margin:0 auto}
+
+  /* HEADER */
+  .headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,7vw,4rem);letter-spacing:2px;line-height:1;color:#fff;margin-bottom:6px}
+  .headline span{background:linear-gradient(90deg,#00C9A7,#3B82F6,#8B5CF6,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+  .stats-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .stat-pill{font-size:10px;padding:4px 12px;border-radius:3px;border:1px solid;letter-spacing:1px}
+
+  /* LEGEND */
+  .legend{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}
+  .leg{font-size:10px;padding:3px 10px;border-radius:3px;border:1px solid;display:flex;align-items:center;gap:6px;letter-spacing:1px}
+  .leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+  /* PHASE */
+  .phase-section{margin-bottom:6px}
+  .phase-header{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;cursor:pointer;transition:all 0.25s;user-select:none}
+  .phase-header:hover{border-color:var(--pc)!important}
+  .phase-header.open{border-radius:8px 8px 0 0}
+  .ph-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .ph-left{display:flex;align-items:center;gap:12px}
+  .ph-icon{width:36px;height:36px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;transition:all 0.3s;flex-shrink:0}
+  .ph-num{font-size:9px;letter-spacing:3px;font-weight:700;display:block;margin-bottom:2px}
+  .ph-title{font-size:clamp(0.95rem,2.5vw,1.1rem);font-weight:800;color:#f1f5f9;letter-spacing:1px}
+  .ph-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ph-pill{font-size:9px;padding:2px 8px;border-radius:2px;border:1px solid;letter-spacing:1px;white-space:nowrap}
+  .ph-arrow{font-size:18px;transition:transform 0.3s;flex-shrink:0}
+  .ph-arrow.open{transform:rotate(180deg)}
+  .skill-chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:10px;padding:2px 8px;border-radius:3px;border:1px solid;letter-spacing:0.5px}
+
+  /* PANEL */
+  .phase-panel{background:var(--surface2);border:1px solid;border-top:none;border-radius:0 0 8px 8px;display:none;overflow:hidden}
+  .phase-panel.open{display:block}
+  .phase-context{padding:10px 18px;font-size:11px;line-height:1.5;border-bottom:1px solid var(--border)}
+
+  /* COURSE CARDS */
+  .courses-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+  .course-card{background:var(--surface3);border-radius:8px;border:1px solid var(--border);overflow:hidden;transition:border-color 0.2s}
+  .course-card.best-pick{border-color:color-mix(in srgb,var(--cc) 50%,transparent)}
+  .course-top{display:flex;gap:0}
+  .course-bar{width:5px;flex-shrink:0;border-radius:0}
+  .course-main{flex:1;padding:13px 15px}
+  .course-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .course-title{font-size:13px;color:#f1f5f9;font-weight:800;line-height:1.3;margin-bottom:3px}
+  .course-by{font-size:11px;color:var(--muted);margin-bottom:0}
+  .course-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+  .badge{font-size:9px;padding:3px 8px;border-radius:2px;border:1px solid;white-space:nowrap;letter-spacing:1px;font-family:inherit;font-weight:700}
+  .badge-best{background:#1a2a0a;color:#86efac;border-color:#166534}
+  .badge-alt{background:#1a1a2a;color:#94a3b8;border-color:#334155}
+  .course-why{font-size:11px;color:#94a3b8;line-height:1.5;margin-bottom:10px}
+  .course-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .meta-chip{font-size:10px;padding:3px 9px;border-radius:3px;border:1px solid;letter-spacing:0.5px}
+
+  /* BOOK COMPANION */
+  .book-companion{margin:0 13px 13px;background:var(--surface2);border-radius:6px;border:1px solid;padding:11px 13px}
+  .bc-header{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .bc-icon{font-size:14px}
+  .bc-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+  .bc-title{font-size:12px;color:#f1f5f9;font-weight:700;margin-bottom:2px}
+  .bc-author{font-size:10px;color:var(--muted);font-style:italic;margin-bottom:6px}
+  .bc-how{font-size:11px;color:#94a3b8;line-height:1.5}
+  .bc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .bc-tag{font-size:9px;padding:2px 7px;border-radius:2px;border:1px solid;letter-spacing:1px}
+
+  /* PLATFORM TAGS */
+  .pt-ub{background:#1a2a3a;color:#60a5fa;border-color:#1d4ed8}
+  .pt-ll{background:#0d1f2d;color:#38bdf8;border-color:#0369a1}
+  .pt-dc{background:#1c1040;color:#a78bfa;border-color:#5b21b6}
+  .pt-free{background:#1a3a1a;color:#4ade80;border-color:#166534}
+  .pt-cert{background:#2a1a0a;color:#fb923c;border-color:#9a3412}
+  .pt-yt{background:#2a1010;color:#f87171;border-color:#991b1b}
+  .pt-coursera{background:#0a1a2a;color:#7dd3fc;border-color:#0284c7}
+  .pt-dlai{background:#1a0a2a;color:#c4b5fd;border-color:#6d28d9}
+  .pt-other{background:#1a1a2a;color:#e2e8f0;border-color:#334155}
+
+  /* SUMMARY TABLE */
+  .summary-block{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:14px}
+  .block-title{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .sum-table{width:100%;border-collapse:collapse}
+  .sum-table th{font-size:9px;letter-spacing:2px;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border);text-transform:uppercase}
+  .sum-table td{font-size:11px;padding:8px 10px;border-bottom:1px solid #0d1117;vertical-align:middle}
+  .sum-table tr:last-child td{border-bottom:none}
+  .sum-table tr:hover td{background:#0d1117}
+
+  /* PLATFORM SUMMARY */
+  .plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+  .plat-card{border-radius:6px;padding:12px 14px;border:1px solid}
+  .plat-name{font-size:12px;font-weight:700;margin-bottom:6px;letter-spacing:1px}
+  .plat-desc{font-size:11px;color:var(--text2);line-height:1.5}
+
+  .footer{padding:12px 16px;background:var(--surface);border-radius:6px;border:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;letter-spacing:1px;margin-top:14px}
+
+  @media(max-width:600px){
+    .ph-title{font-size:0.9rem}
+    .sum-table .hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="headline">COURSE <span>ROADMAP</span></div>
+  <div class="sub">Senior Data Engineer · Best Pick Per Topic · Course + Book Switch Anytime</div>
+  <div class="stats-row" id="statsRow"></div>
+
+  <div class="legend">
+    <span class="leg" style="background:#1a2a3a;border-color:#1d4ed8"><span class="leg-dot" style="background:#60a5fa"></span>Udemy Business</span>
+    <span class="leg" style="background:#0d1f2d;border-color:#0369a1"><span class="leg-dot" style="background:#38bdf8"></span>LinkedIn Learning</span>
+    <span class="leg" style="background:#1c1040;border-color:#5b21b6"><span class="leg-dot" style="background:#a78bfa"></span>DataCamp</span>
+    <span class="leg" style="background:#1a3a1a;border-color:#166534"><span class="leg-dot" style="background:#4ade80"></span>Free</span>
+    <span class="leg" style="background:#2a1a0a;border-color:#9a3412"><span class="leg-dot" style="background:#fb923c"></span>Free + Cert</span>
+    <span class="leg" style="background:#2a1010;border-color:#991b1b"><span class="leg-dot" style="background:#f87171"></span>YouTube</span>
+    <span class="leg" style="background:#0a1a2a;border-color:#0284c7"><span class="leg-dot" style="background:#7dd3fc"></span>Coursera</span>
+    <span class="leg" style="background:#1a0a2a;border-color:#6d28d9"><span class="leg-dot" style="background:#c4b5fd"></span>DeepLearning.AI</span>
+  </div>
+
+  <div id="phasesContainer"></div>
+
+  <div class="summary-block">
+    <div class="block-title">Complete Course List — All Phases</div>
+    <table class="sum-table" id="sumTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Course</th>
+          <th class="hide-m">Instructor</th>
+          <th>Platform</th>
+          <th>Phase</th>
+          <th>Pick</th>
+        </tr>
+      </thead>
+      <tbody id="sumBody"></tbody>
+    </table>
+  </div>
+
+  <div class="summary-block">
+    <div class="block-title">Where Each Platform Wins</div>
+    <div class="plat-grid" id="platGrid"></div>
+  </div>
+
+  <div class="footer">★ BEST PICK = top choice across all platforms · 📖 = companion book if you prefer reading · Click any phase to expand</div>
+</div>
+
+<script>
+const PT={
+  "Udemy Business":   {cls:"pt-ub",  short:"UB"},
+  "LinkedIn Learning":{cls:"pt-ll",  short:"LL"},
+  "DataCamp":         {cls:"pt-dc",  short:"DC"},
+  "Free":             {cls:"pt-free",short:"FREE"},
+  "Free + Cert":      {cls:"pt-cert",short:"FREE+CERT"},
+  "YouTube":          {cls:"pt-yt",  short:"YT"},
+  "Coursera":         {cls:"pt-coursera",short:"COURSERA"},
+  "DeepLearning.AI":  {cls:"pt-dlai",short:"DLAI"},
+  "O'Reilly Learning":{cls:"pt-other",short:"O'REILLY"},
+  "Official Docs":    {cls:"pt-other",short:"DOCS"},
+};
+
+const PLATFORMS=[
+  {name:"🎓 Udemy Business",color:"#60a5fa",border:"#1d4ed8",bg:"#1a2a3a",desc:"Best for deep-dive courses: Spark internals, Airflow, Kafka, Snowflake, Docker, GitHub Actions and all AWS cert prep. Longest and most comprehensive courses."},
+  {name:"💼 LinkedIn Learning",color:"#38bdf8",border:"#0369a1",bg:"#0d1f2d",desc:"Best for: SQL performance tuning, DevOps foundations, REST API design, software architecture, stakeholder communication. Strong theory and professional skills."},
+  {name:"📊 DataCamp",color:"#a78bfa",border:"#5b21b6",bg:"#1c1040",desc:"Best for: Python, Pandas, PySpark, Airflow, Snowflake and MLOps intros. Browser-based interactive exercises — learn by doing immediately, zero setup."},
+  {name:"🆓 Free / Free+Cert",color:"#4ade80",border:"#166534",bg:"#1a3a1a",desc:"Best for: Git (freeCodeCamp), dbt Fundamentals (dbt Labs official cert), Databricks Lakehouse (official cert), Flink docs, Great Expectations docs."},
+  {name:"▶️ YouTube",color:"#f87171",border:"#991b1b",bg:"#2a1010",desc:"Best for: freeCodeCamp Git crash course, Hadoop ecosystem overview, Apache Flink intro. High-quality free content that beats paid alternatives."},
+  {name:"🎓 Coursera",color:"#7dd3fc",border:"#0284c7",bg:"#0a1a2a",desc:"Best for: Andrew Ng's ML Specialization (audit free). The single best ML foundations course on the planet — free to audit, no payment needed."},
+  {name:"🤖 DeepLearning.AI",color:"#c4b5fd",border:"#6d28d9",bg:"#1a0a2a",desc:"Best for: Advanced RAG, LangChain, LLM short courses. Andrew Ng's 1–2 hour short courses are the gold standard for practical GenAI skills."},
+];
+
+const PHASES=[
+  {
+    id:1,title:"FOUNDATION",subtitle:"Months 1–3",color:"#00C9A7",accent:"#003d32",icon:"◈",
+    skills:["Python (Advanced)","SQL (Advanced + PL/SQL)","Pandas & NumPy","Git & Version Control","Linux & Shell Scripting"],
+    context:"Build your core programming and query foundation here. DataCamp for interactive practice, LinkedIn Learning for SQL depth, and freeCodeCamp for Git — all free or already on your subscriptions.",
+    courses:[
+      {
+        title:"Data Engineer Career Track",
+        instructor:"DataCamp Team",platform:"DataCamp",best:true,
+        why:"The most structured DE starting point — interactive browser exercises from day one. No setup, immediate feedback. Covers Python and SQL progressively with a clear skill path built specifically for data engineers.",
+        topics:["Python fundamentals","Data types & structures","Intro SQL for data","Pipeline thinking"],
+        color:"#00C9A7",
+        book:{
+          title:"Fluent Python (2nd Edition)",author:"Luciano Ramalho — O'Reilly",
+          how:"Use as your primary Python reference. When DataCamp introduces a concept (decorators, generators, list comprehensions), open the corresponding Fluent Python chapter for deeper understanding. Don't read linearly — jump to chapters as you need them.",
+          free:false
+        }
+      },
+      {
+        title:"Data Manipulation with pandas",
+        instructor:"DataCamp Team",platform:"DataCamp",best:true,
+        why:"The most hands-on Pandas course available — every concept practiced in-browser immediately. Written by DataCamp's data science team. Faster muscle memory than any video-only course.",
+        topics:["DataFrame operations","GroupBy & aggregations","Merging & reshaping","Data cleaning"],
+        color:"#3B82F6",
+        book:{
+          title:"Python for Data Analysis (3rd Edition)",author:"Wes McKinney — O'Reilly",
+          how:"Written by the creator of Pandas. Open alongside DataCamp exercises — when a Pandas method confuses you, look it up here for the authoritative explanation. Best reference for NumPy and Pandas combined.",
+          free:false
+        }
+      },
+      {
+        title:"Advanced SQL for Query Tuning and Performance Optimization",
+        instructor:"Dan Sullivan",platform:"LinkedIn Learning",best:true,
+        why:"The best SQL course at DE depth anywhere. Covers execution plans, index strategies, window functions and PL/SQL patterns — directly addresses Barclays PL/SQL requirement. Nothing on Udemy or DataCamp matches this for SQL performance.",
+        topics:["Window functions","Indexes & execution plans","PL/SQL programs","Query optimization"],
+        color:"#EC4899",
+        book:{
+          title:"SQL Performance Explained",author:"Markus Winand — free at use-the-index-luke.com",
+          how:"Free online. Read chapter by chapter alongside the LinkedIn course — each module in the course has a corresponding chapter here. Short, free, and the highest ROI book in this entire roadmap for SQL tuning.",
+          free:true
+        }
+      },
+      {
+        title:"Git & GitHub Crash Course — Complete Tutorial",
+        instructor:"Bogdan Stashchuk",platform:"YouTube",best:true,
+        why:"freeCodeCamp-hosted 4-hour Git course covers everything needed for professional version control. No reason to pay for Git learning — this beats all paid alternatives. 3M+ views, consistently rated best Git resource.",
+        topics:["Commits & branches","Merge & rebase","Pull requests","GitHub workflows"],
+        color:"#F59E0B",
+        book:{
+          title:"Pro Git (2nd Edition)",author:"Scott Chacon & Ben Straub — FREE at git-scm.com",
+          how:"The official free Git book at git-scm.com. Use as reference when the YouTube course moves too fast. Chapter 3 (branching) and Chapter 5 (distributed workflows) are most useful for DE work.",
+          free:true
+        }
+      },
+      {
+        title:"Linux Command Line Basics",
+        instructor:"Scott Simpson",platform:"LinkedIn Learning",best:false,
+        why:"Structured beginner Linux intro — better paced than YouTube alternatives. Covers terminal navigation, file permissions and basic shell scripting needed for deploying data pipelines.",
+        topics:["Terminal navigation","File permissions","Shell scripting basics","Process management"],
+        color:"#8B5CF6",
+        book:{
+          title:"The Linux Command Line (2nd Edition)",author:"William Shotts — FREE at linuxcommand.org",
+          how:"Free PDF from the author. Use chapters 1–5 alongside this course, then keep the rest as reference for when you write bash scripts in your pipelines. No need to buy — free version is complete.",
+          free:true
+        }
+      },
+    ]
+  },
+  {
+    id:2,title:"BIG DATA CORE",subtitle:"Months 3–6",color:"#3B82F6",accent:"#1e3a5f",icon:"⬡",
+    skills:["PySpark + Spark Internals","SparkSQL & Optimisation","Scala for Spark","Apache Airflow","Hive & Hadoop Ecosystem","Data Modeling & Warehousing"],
+    context:"This is the most critical phase for Barclays and Amazon JDs. Download the free Learning Spark PDF from Databricks immediately — it's better than any paid Spark course for conceptual depth.",
+    courses:[
+      {
+        title:"Introduction to PySpark",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's PySpark intro uses interactive exercises cementing RDDs, DataFrames and SparkSQL syntax faster than video courses. Best first PySpark touch before the deep-dive Udemy course — builds confidence before complexity.",
+        topics:["RDD basics","DataFrames","SparkSQL","Reading/writing data"],
+        color:"#3B82F6",
+        book:{
+          title:"Learning Spark (2nd Edition)",author:"Jules Damji et al. — FREE PDF on Databricks website",
+          how:"Download the free PDF from Databricks immediately. Read Ch. 1–3 alongside this DataCamp intro. The book covers Spark architecture (driver, executor, DAGs) in depth that no course matches — especially important for Barclays PySpark/RDD requirements.",
+          free:true
+        }
+      },
+      {
+        title:"Apache Spark 3 — Beyond Basics (Spark Internals & Performance)",
+        instructor:"Prashant Kumar Pandey",platform:"Udemy Business",best:true,
+        why:"The best deep-dive Spark course anywhere on any platform. Covers Spark internals, DAG visualisation, performance tuning, shuffle optimisation, partitioning and memory management. Directly maps to Barclays RDD/DataFrame/SparkSQL and Amazon TB-scale processing requirements.",
+        topics:["Spark internals & DAGs","Partitioning strategies","Shuffle optimisation","Broadcast joins","Memory tuning"],
+        color:"#00C9A7",
+        book:{
+          title:"High Performance Spark",author:"Holden Karau & Rachel Warren — O'Reilly",
+          how:"Read alongside the Udemy course — when Pandey covers a performance concept, Karau goes deeper on the why. Most valuable once you've written a slow Spark job and want to understand exactly why it's slow. The only book dedicated purely to Spark performance.",
+          free:false
+        }
+      },
+      {
+        title:"Scala & Functional Programming Essentials",
+        instructor:"Daniel Ciocîrlan",platform:"Udemy Business",best:true,
+        why:"The best Scala course for data engineers. Amazon JD explicitly requires Spark+Scala. Ciocîrlan's teaching style makes functional programming click for engineers coming from Python/Java backgrounds. No other Scala course is as well-structured.",
+        topics:["Scala syntax & types","Collections & pattern matching","Functional programming","Writing Spark in Scala"],
+        color:"#F59E0B",
+        book:{
+          title:"Programming Scala (3rd Edition)",author:"Dean Wampler — O'Reilly",
+          how:"Use as reference when Ciocîrlan's course leaves you wanting more depth on a specific Scala concept. Don't read cover-to-cover — jump to chapters relevant to what you're coding that week.",
+          free:false
+        }
+      },
+      {
+        title:"The Complete Hands-On Introduction to Apache Airflow",
+        instructor:"Marc Lamberti",platform:"Udemy Business",best:true,
+        why:"Marc Lamberti is the #1 Airflow educator globally — creator of the Airflow Tutorial for Beginners YouTube series. This is the definitive Airflow course, covering DAGs, custom operators, connections, pools, XComs and production deployment. Nothing else comes close.",
+        topics:["DAG design patterns","Custom operators","Task dependencies & XComs","Production deployment","Testing DAGs"],
+        color:"#EC4899",
+        book:{
+          title:"Data Pipelines with Apache Airflow",author:"Bas Harenslak & Julian de Ruiter — Manning",
+          how:"The only dedicated Airflow book. Read the architecture chapters (Ch. 1–3) before starting the course for context. Then use the design pattern chapters (Ch. 7–10) as reference when building your milestone project — goes deeper than the course on pipeline patterns.",
+          free:false
+        }
+      },
+      {
+        title:"Introduction to Airflow in Python",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's Airflow intro provides clean browser-based DAG exercises — best as a precursor or refresher before Marc Lamberti's full course. Interactive exercises cement the basic DAG/operator syntax quickly.",
+        topics:["DAG basics","Python operators","Scheduling","Simple pipelines"],
+        color:"#8B5CF6",
+        book:{
+          title:"Data Pipelines with Apache Airflow",author:"Bas Harenslak & Julian de Ruiter — Manning",
+          how:"Same companion as above — use Ch. 1–2 alongside this intro course to understand what Airflow is solving at an architectural level before diving into the syntax.",
+          free:false
+        }
+      },
+      {
+        title:"Data Warehouse Fundamentals for Beginners",
+        instructor:"Alan Simon",platform:"Udemy Business",best:true,
+        why:"Best structured warehouse fundamentals course for DE beginners. Covers Kimball vs Inmon, star schemas, SCDs and dimensional modeling — all directly referenced in Barclays Data Marts requirement and Amazon data modeling use cases.",
+        topics:["Dimensional modeling","Star & snowflake schemas","SCD types","Fact & dimension tables","Kimball methodology"],
+        color:"#F59E0B",
+        book:{
+          title:"The Data Warehouse Toolkit (3rd Edition)",author:"Ralph Kimball & Margy Ross — Wiley",
+          how:"The bible of dimensional modeling. Read Ch. 1–3 before starting this course to understand the why behind star schemas. Use Ch. 4–6 as reference when designing your data model milestone project. This book IS the definitive source — the course teaches you how, the book teaches you when and why.",
+          free:false
+        }
+      },
+    ]
+  },
+  {
+    id:3,title:"CLOUD & DATA PLATFORMS",subtitle:"Months 6–9",color:"#F59E0B",accent:"#5c3d00",icon:"☁",
+    skills:["AWS Data Stack (S3, Glue, Athena, EMR, Lambda, Lake Formation, Kinesis)","Snowflake Architecture & Advanced Features","dbt for ELT","Databricks & Delta Lake","Redshift"],
+    context:"This phase is where Barclays alignment jumps to 95%. Maarek's AWS course and Schuler's Snowflake course are the two highest-priority courses in the entire roadmap. Start both simultaneously.",
+    courses:[
+      {
+        title:"AWS Certified Data Engineer — Associate (DEA-C01)",
+        instructor:"Stephane Maarek",platform:"Udemy Business",best:true,
+        why:"Maarek is the undisputed gold standard for AWS certifications — his courses have helped hundreds of thousands pass AWS exams. Covers every AWS data service across all 5 JDs: Glue, Athena, EMR, Lambda, Lake Formation, Kinesis, Redshift, S3, DynamoDB and more. Leads to a real certification.",
+        topics:["S3, Glue & Lake Formation","Athena & EMR","Lambda & Step Functions","Kinesis & DynamoDB","Redshift","AWS Data Exchange"],
+        color:"#F59E0B",
+        book:{
+          title:"Fundamentals of Data Engineering",author:"Joe Reis & Matt Housley — O'Reilly",
+          how:"Read this book alongside the AWS course — it gives you the cloud-agnostic mental model for why every AWS service exists. When Maarek teaches you Glue, Reis & Housley explain where data ingestion fits in the full DE lifecycle. Start the book on Day 1 of Phase 3.",
+          free:false
+        }
+      },
+      {
+        title:"Introduction to AWS Boto3",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's Boto3 course gives hands-on Python + AWS SDK practice that Maarek's cert-prep doesn't provide. Building real S3 and Lambda interactions in Python is a core DE skill — this fills the programming gap in the cert course.",
+        topics:["S3 operations in Python","Lambda from Python","IAM with Boto3","Data ingestion patterns"],
+        color:"#3B82F6",
+        book:{
+          title:"Fundamentals of Data Engineering",author:"Joe Reis & Matt Housley — O'Reilly",
+          how:"Same companion — the ingestion and storage chapters map directly to Boto3 operations. Use as conceptual backing for what you're building in Python.",
+          free:false
+        }
+      },
+      {
+        title:"Snowflake — The Complete Masterclass 2024",
+        instructor:"Nikolai Schuler",platform:"Udemy Business",best:true,
+        why:"The most complete Snowflake course anywhere. Covers architecture, virtual warehouses, data loading, Snowpipe, Tasks, Streams, Time Travel, Fail-safe, Iceberg tables, semi-structured data, performance tuning and security. Everything Barclays Snowflake requirement demands.",
+        topics:["Architecture & virtual warehouses","COPY INTO & Snowpipe","Semi-structured data (VARIANT)","Iceberg tables","Tasks & Streams","Performance tuning"],
+        color:"#00C9A7",
+        book:{
+          title:"Snowflake: The Definitive Guide",author:"Joyce Kay Avila — O'Reilly",
+          how:"Read chapter-by-chapter alongside Schuler's masterclass — each course module has a corresponding book chapter. The book covers Snowpark and data sharing in depth that the course doesn't. Keep open in a second tab while watching lectures.",
+          free:false
+        }
+      },
+      {
+        title:"Introduction to Snowflake",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's Snowflake course has the best interactive SQL exercises for absolute beginners. Use this before Schuler's masterclass if you have zero Snowflake experience — builds query confidence with immediate feedback.",
+        topics:["Snowflake SQL basics","Databases & schemas","Loading data","Basic querying"],
+        color:"#EC4899",
+        book:{
+          title:"Snowflake: The Definitive Guide",author:"Joyce Kay Avila — O'Reilly",
+          how:"Use Ch. 1–3 alongside this intro course to understand Snowflake's architecture before touching the UI. Makes the course concepts click faster.",
+          free:false
+        }
+      },
+      {
+        title:"dbt Fundamentals (Official Certification Course)",
+        instructor:"dbt Labs",platform:"Free + Cert",best:true,
+        why:"dbt's own official course is more authoritative than any paid alternative. Earns a dbt Fundamentals certificate on completion. Free. Built by the team that created dbt — the explanations of models, sources, refs, tests and docs are definitively accurate.",
+        topics:["dbt models & sources","Refs & dependencies","Schema tests","dbt docs & lineage","Running in production"],
+        color:"#8B5CF6",
+        book:{
+          title:"The Data Warehouse Toolkit (3rd Edition)",author:"Ralph Kimball & Margy Ross — Wiley",
+          how:"Use alongside dbt to understand what you're building. dbt implements ELT — Kimball defines what the output should look like (marts, dimensions, facts). Read the staging/integration layer chapters while building your dbt project.",
+          free:false
+        }
+      },
+      {
+        title:"Databricks Certified Data Engineer Associate — Preparation",
+        instructor:"Derar Alhussein",platform:"Udemy Business",best:true,
+        why:"Best third-party Databricks cert prep. The official Databricks Lakehouse Fundamentals course (free) covers concepts — this fills exam-specific patterns, Delta Lake deep dives and Unity Catalog governance that the official course skips.",
+        topics:["Delta Lake ACID & time travel","Unity Catalog","Databricks workflows","Delta Live Tables","Exam patterns"],
+        color:"#F59E0B",
+        book:{
+          title:"Delta Lake: The Definitive Guide",author:"Denny Lee et al. — O'Reilly — FREE PDF on Databricks",
+          how:"Free PDF from Databricks. Read alongside the cert prep course — the book covers MERGE, schema evolution and Delta internals in more depth than any course. Download and keep open while watching lectures.",
+          free:true
+        }
+      },
+      {
+        title:"Databricks Lakehouse Fundamentals",
+        instructor:"Databricks Academy",platform:"Free + Cert",best:true,
+        why:"Official Databricks free course earns a Databricks credential on completion. Zero cost, maximum credibility. Best foundation before the paid cert prep — covers lakehouse architecture, Delta Lake basics and Unity Catalog concepts authoritatively.",
+        topics:["Lakehouse architecture","Delta Lake basics","Unity Catalog intro","Databricks platform overview"],
+        color:"#3B82F6",
+        book:{
+          title:"Delta Lake: The Definitive Guide",author:"Denny Lee et al. — O'Reilly — FREE PDF on Databricks",
+          how:"Download the free PDF and read Ch. 1–3 alongside this course for deeper Delta Lake understanding. Perfect pairing — both are from the Databricks team.",
+          free:true
+        }
+      },
+    ]
+  },
+  {
+    id:4,title:"STREAMING & REAL-TIME",subtitle:"Months 9–11",color:"#EC4899",accent:"#5c001e",icon:"⚡",
+    skills:["Apache Kafka Architecture","Kafka Streams","AWS Kinesis","Spark Structured Streaming","Apache Flink Basics"],
+    context:"Maarek's Kafka series is the best streaming education available anywhere. Download the free Kafka: The Definitive Guide PDF from Confluent immediately — written by Kafka's creators.",
+    courses:[
+      {
+        title:"Apache Kafka Series — Learn Apache Kafka for Beginners v3",
+        instructor:"Stephane Maarek",platform:"Udemy Business",best:true,
+        why:"The undisputed industry standard for Kafka education. No better course exists on any platform. Covers brokers, topics, partitions, producers, consumers, consumer groups, offsets, Kafka Connect, Schema Registry and Kafka security. PayPal JD requires Kafka — this is the definitive resource.",
+        topics:["Broker & topic architecture","Producers & consumers","Consumer groups & offsets","Kafka Connect","Schema Registry & Avro","Kafka security"],
+        color:"#EC4899",
+        book:{
+          title:"Kafka: The Definitive Guide (2nd Edition)",author:"Neha Narkhede et al. — O'Reilly — FREE PDF on Confluent",
+          how:"Download the free PDF from Confluent immediately. Read Ch. 1–4 alongside Maarek's course. Written by Kafka's creators — goes deeper on internals, replication and durability guarantees than any course. Keep open in a second tab.",
+          free:true
+        }
+      },
+      {
+        title:"Apache Kafka Series — Kafka Streams for Data Processing",
+        instructor:"Stephane Maarek",platform:"Udemy Business",best:true,
+        why:"The definitive Kafka Streams course. Covers KStreams, KTables, stateful operations, aggregations, joins and windowing. PayPal JD specifically requires streaming data processing — this course builds exactly those skills.",
+        topics:["KStreams vs KTables","Stateless transformations","Stateful aggregations","Windowing & joins","Exactly-once semantics"],
+        color:"#8B5CF6",
+        book:{
+          title:"Kafka Streams in Action (2nd Edition)",author:"William Bejeck — Manning",
+          how:"Read alongside this course — Bejeck goes deeper on stateful processor patterns and interactive queries. Use the book's code examples when you get stuck on Maarek's exercises. Best companion for payment-system stream processing patterns.",
+          free:false
+        }
+      },
+      {
+        title:"Building Data Engineering Pipelines in Python",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's streaming pipeline course covers event-driven flows in Python with interactive exercises. Good supplementary hands-on practice for building producers and consumers alongside Maarek's theory-rich series.",
+        topics:["Event-driven pipelines","Python producers","Stream consumers","Pipeline patterns"],
+        color:"#F59E0B",
+        book:{
+          title:"Designing Event-Driven Systems",author:"Ben Stopford — O'Reilly — FREE PDF on Confluent",
+          how:"Free from Confluent. Short book covering CQRS and event sourcing patterns with Kafka. Read it during this course week for architectural context behind why event-driven pipelines are designed the way they are.",
+          free:true
+        }
+      },
+      {
+        title:"Apache Flink Series — Apache Flink for Beginners",
+        instructor:"Confluent / Apache Flink Docs",platform:"Free",best:true,
+        why:"Flink's official documentation combined with Confluent's YouTube series beats any paid Flink course currently available. Free is genuinely the best option here — the official material is most accurate and up-to-date.",
+        topics:["Flink architecture","DataStream API","Windowing & watermarks","Flink SQL","Stateful processing"],
+        color:"#00C9A7",
+        book:{
+          title:"Streaming Systems",author:"Tyler Akidau, Slava Chernyak & Reuven Lax — O'Reilly",
+          how:"The most rigorous stream processing theory book — covers the Dataflow model that underpins both Flink and Spark Streaming. Read after your first streaming pipeline hits a watermark/windowing issue. Theory clicks 10x faster with hands-on context.",
+          free:false
+        }
+      },
+    ]
+  },
+  {
+    id:5,title:"AI/ML & GEN AI",subtitle:"Months 11–13",color:"#8B5CF6",accent:"#2d0d5c",icon:"✦",
+    skills:["ML Fundamentals & scikit-learn","Feature Engineering","LLM Integration & Prompt Engineering","RAG Pipeline Architecture","Vector Databases","MLOps & Model Serving"],
+    context:"Three platforms shine in this phase — DataCamp for ML fundamentals, Coursera (free audit) for Andrew Ng's gold-standard theory, and DeepLearning.AI short courses for GenAI. Adobe JD makes this phase non-negotiable.",
+    courses:[
+      {
+        title:"Machine Learning Scientist with Python Career Track",
+        instructor:"DataCamp Team",platform:"DataCamp",best:true,
+        why:"The most structured ML path for data engineers — interactive scikit-learn, feature engineering and model evaluation exercises with zero setup. Browser-based coding practice is DataCamp's strongest advantage here. Best first ML experience.",
+        topics:["scikit-learn fundamentals","Supervised & unsupervised learning","Feature engineering","Model evaluation","Pipeline building"],
+        color:"#8B5CF6",
+        book:{
+          title:"Hands-On ML with Scikit-Learn, Keras & TensorFlow (3rd Ed.)",author:"Aurélien Géron — O'Reilly",
+          how:"The most practical ML book available. Open alongside DataCamp exercises — when the course introduces a concept quickly (gradient descent, regularisation), this book gives you the depth. Use as your primary ML reference throughout Phase 5.",
+          free:false
+        }
+      },
+      {
+        title:"Machine Learning Specialization",
+        instructor:"Andrew Ng",platform:"Coursera",best:true,
+        why:"The best ML fundamentals course on the planet. Free to audit on Coursera. Andrew Ng's updated 2022 specialization covers supervised, unsupervised and reinforcement learning with exceptional clarity. Provides the conceptual foundation that DataCamp's practical track builds on.",
+        topics:["Linear & logistic regression","Neural networks","Decision trees","Clustering & anomaly detection","Recommender systems"],
+        color:"#F59E0B",
+        book:{
+          title:"Hands-On ML with Scikit-Learn, Keras & TensorFlow (3rd Ed.)",author:"Aurélien Géron — O'Reilly",
+          how:"Perfect pairing — Ng covers the mathematical intuition, Géron shows you how to implement it in code. Read the corresponding chapter after each Coursera week to immediately apply theory.",
+          free:false
+        }
+      },
+      {
+        title:"LLM Engineering: Master AI, Large Language Models & Agents",
+        instructor:"Ed Donner",platform:"Udemy Business",best:true,
+        why:"The best LLM engineering course for data engineers. Covers RAG architecture, LLM agents, fine-tuning, vector databases and production LLM deployment. Adobe JD explicitly requires GenAI and LLM experience — this course is the most complete preparation for that requirement.",
+        topics:["LLM architecture & APIs","RAG pipeline design","LangChain & agents","Fine-tuning & PEFT","Production LLM deployment","Vector store integration"],
+        color:"#EC4899",
+        book:{
+          title:"AI Engineering: Building Applications with Foundation Models",author:"Chip Huyen — O'Reilly",
+          how:"Chip Huyen's 2024 book — the most current resource on production LLM systems. Read chapters alongside Donner's course. When the course builds a RAG system, the book explains evaluation strategies and production considerations. Most up-to-date GenAI engineering reference available.",
+          free:false
+        }
+      },
+      {
+        title:"Building and Evaluating Advanced RAG Applications",
+        instructor:"DeepLearning.AI",platform:"DeepLearning.AI",best:true,
+        why:"DeepLearning.AI short courses (1–2 hours) are the gold standard for practical GenAI skills. Advanced RAG — hybrid search, re-ranking, evaluation — is exactly what Adobe JD requires. Free, authoritative, built by the team behind Coursera's AI courses.",
+        topics:["Advanced retrieval strategies","Hybrid search","RAG evaluation","Re-ranking","Production RAG"],
+        color:"#3B82F6",
+        book:{
+          title:"AI Engineering: Building Applications with Foundation Models",author:"Chip Huyen — O'Reilly",
+          how:"Read the RAG and evaluation chapters from Chip Huyen's book alongside this short course for a complete understanding of production RAG architecture.",
+          free:false
+        }
+      },
+      {
+        title:"LangChain: Chat with Your Data",
+        instructor:"DeepLearning.AI",platform:"DeepLearning.AI",best:true,
+        why:"Free short course covering LangChain document loaders, text splitters, vector stores and retrieval chains. Essential practical foundation before building full RAG pipelines. DeepLearning.AI quality at zero cost.",
+        topics:["Document loaders","Text splitters","Vector stores","Retrieval chains","Conversational RAG"],
+        color:"#00C9A7",
+        book:{
+          title:"Building LLM Powered Applications",author:"Valentina Alto — Packt",
+          how:"Project-based LLM application development — good reference when building your RAG milestone. Use chapters on LangChain and vector database integration when you hit implementation questions in the DeepLearning.AI course.",
+          free:false
+        }
+      },
+      {
+        title:"MLOps Concepts",
+        instructor:"DataCamp Team",platform:"DataCamp",best:false,
+        why:"DataCamp's MLOps course covers CI/CD for ML, model registries, feature stores and monitoring in a structured, beginner-friendly way. Best introductory MLOps resource — applicable to Adobe's MLOps requirement.",
+        topics:["Model versioning","Feature stores","CI/CD for ML","Model monitoring","Data drift detection"],
+        color:"#F59E0B",
+        book:{
+          title:"Designing Machine Learning Systems",author:"Chip Huyen — O'Reilly",
+          how:"The best book on production ML systems. Read alongside MLOps Concepts — the course gives you the tooling overview, Chip Huyen explains the architectural decisions behind each MLOps pattern. Short enough to read cover-to-cover during Phase 5.",
+          free:false
+        }
+      },
+    ]
+  },
+  {
+    id:6,title:"DEVOPS, QUALITY & ARCHITECTURE",subtitle:"Months 13–15",color:"#EF4444",accent:"#5c0000",icon:"⬢",
+    skills:["Docker & Container Orchestration","Kubernetes Basics","CI/CD with GitHub Actions","Data Quality (Great Expectations)","REST & GraphQL APIs","System Design for Data Platforms"],
+    context:"DDIA is the most important book in this entire roadmap — start it on Day 1 of Phase 6. Grider's Docker course is the single best course of the entire roadmap. No shortcuts here.",
+    courses:[
+      {
+        title:"Docker & Kubernetes: The Complete Guide",
+        instructor:"Stephen Grider",platform:"Udemy Business",best:true,
+        why:"The best Docker + Kubernetes course on any platform, full stop. Grider's visual teaching style makes containers click in a way that nothing else does. 4.7★, 300k+ students. Nothing on DataCamp or LinkedIn comes remotely close for container fundamentals.",
+        topics:["Docker images & containers","Dockerfile & multi-stage builds","Docker Compose","Kubernetes architecture","Deployments & services","CI/CD with containers"],
+        color:"#EF4444",
+        book:{
+          title:"Designing Data-Intensive Applications (DDIA)",author:"Martin Kleppmann — O'Reilly",
+          how:"Start reading DDIA on Day 1 of Phase 6 — it's the most important DE book ever written. Read alongside Docker course: while Docker handles deployment, DDIA handles the architectural thinking behind what you're deploying. Read 20–30 pages per day.",
+          free:false
+        }
+      },
+      {
+        title:"DevOps Foundations",
+        instructor:"James Wickett & Ernest Mueller",platform:"LinkedIn Learning",best:true,
+        why:"The most respected DevOps foundations course on any platform. Covers DevOps culture, CI/CD principles, infrastructure as code, monitoring and the software delivery lifecycle. Better theoretical grounding than any Udemy or DataCamp equivalent.",
+        topics:["DevOps culture & DORA metrics","CI/CD principles","Infrastructure as code","Monitoring & observability","Delivery pipelines"],
+        color:"#F59E0B",
+        book:{
+          title:"Accelerate",author:"Nicole Forsgren, Jez Humble & Gene Kim — IT Revolution",
+          how:"The research-backed companion to DevOps Foundations. Read alongside this course — Accelerate provides the scientific evidence for every DevOps practice the course teaches. Short (200 pages), high impact.",
+          free:false
+        }
+      },
+      {
+        title:"GitHub Actions — The Complete Guide",
+        instructor:"Maximilian Schwarzmüller",platform:"Udemy Business",best:true,
+        why:"The best GitHub Actions course available anywhere. Covers workflows, triggers, matrix builds, secrets, environment protection and deployment automation to AWS. Exactly what Adobe (CI/CD) and Nike (CI/CD) JDs require.",
+        topics:["Workflow YAML syntax","Triggers & events","Matrix builds","Secrets management","Deploy to AWS/Docker","Reusable workflows"],
+        color:"#3B82F6",
+        book:{
+          title:"The Pragmatic Programmer (20th Anniversary Edition)",author:"David Thomas & Andrew Hunt — Addison-Wesley",
+          how:"Read alongside GitHub Actions — each tip in The Pragmatic Programmer applies directly to the pipelines you're building. Read 2–3 tips per day then immediately apply the principle to your code. One of the highest ROI reads in this roadmap.",
+          free:false
+        }
+      },
+      {
+        title:"Great Expectations — Official Documentation & Tutorials",
+        instructor:"GX Team",platform:"Official Docs",best:true,
+        why:"Official GX documentation and tutorials are definitively better than any paid course on Great Expectations. The GX team publishes worked examples, migration guides and integration tutorials for Airflow, Spark and cloud environments. Save your money — this is the best resource.",
+        topics:["Expectations & suites","Data sources & validators","Checkpoints","Airflow integration","Spark integration","Data docs"],
+        color:"#00C9A7",
+        book:{
+          title:"Data Quality Fundamentals",author:"Barr Moses, Lior Gavish & Molly Vorwerck — O'Reilly",
+          how:"Read alongside GX implementation — the book covers the philosophical and architectural framework behind data quality (contracts, SLAs, observability) while GX docs cover the tooling. Ch. 3–5 are most relevant during this week.",
+          free:false
+        }
+      },
+      {
+        title:"Designing RESTful APIs",
+        instructor:"Keith Casey",platform:"LinkedIn Learning",best:true,
+        why:"The best structured REST API design course for data engineers. Covers API design principles, versioning strategies, authentication patterns and documentation — directly applicable to Nike JD's REST/GraphQL API requirement for data services.",
+        topics:["REST principles & constraints","Resource design","Versioning strategies","Authentication & OAuth","API documentation","GraphQL overview"],
+        color:"#8B5CF6",
+        book:{
+          title:"Designing Data-Intensive Applications (DDIA)",author:"Martin Kleppmann — O'Reilly",
+          how:"DDIA Ch. 12 (The Future of Data Systems) covers API and data integration patterns at the architectural level. Read this chapter alongside the LinkedIn course for deeper context on why API-first data services are designed the way they are.",
+          free:false
+        }
+      },
+      {
+        title:"Grokking System Design Interview — Data Engineering Focus",
+        instructor:"Design Gurus",platform:"O'Reilly Learning",best:true,
+        why:"The best system design prep resource specifically applicable to data engineering architecture questions. Covers distributed systems design, scalable data platform architecture and trade-off analysis — exactly what senior DE interviews at Amazon, Nike and Barclays test.",
+        topics:["Scalable data platform design","CAP theorem in practice","Trade-off analysis","Data pipeline architecture","Real-world system case studies"],
+        color:"#EC4899",
+        book:{
+          title:"Designing Data-Intensive Applications (DDIA)",author:"Martin Kleppmann — O'Reilly",
+          how:"DDIA IS the system design book for data engineers. Read Ch. 5–9 (replication, partitioning, transactions, distributed systems) specifically in preparation for architecture questions. Re-read these chapters before every system design interview.",
+          free:false
+        }
+      },
+    ]
+  },
+  {
+    id:7,title:"LEADERSHIP & CERTIFICATIONS",subtitle:"Months 15–18",color:"#10B981",accent:"#064e3b",icon:"★",
+    skills:["AWS Certified Data Engineer — Associate","Databricks Certified DE Associate","Snowflake SnowPro Core","DataCamp DE Associate","Technical Mentoring & Communication"],
+    context:"Three certifications, one DataCamp cert, and two soft-skills courses. Read The Staff Engineer's Path before your first senior interview — it completely changes how you frame your experience.",
+    courses:[
+      {
+        title:"AWS Certified Data Engineer — Associate Exam Prep (DEA-C01)",
+        instructor:"Stephane Maarek",platform:"Udemy Business",best:true,
+        why:"The only AWS DE cert prep you need. Maarek's courses have the highest pass rates of any third-party AWS prep. Pair with free Tutorials Dojo practice exams for maximum confidence. Phase 3's AWS course already covers 70% of the material — this closes exam-specific gaps.",
+        topics:["Data ingestion & transformation","Storage & cataloging","Data security & governance","Monitoring & optimisation","Exam practice questions"],
+        color:"#10B981",
+        book:{
+          title:"Fundamentals of Data Engineering",author:"Joe Reis & Matt Housley — O'Reilly",
+          how:"Re-read the chapters covering the AWS services you're weakest on. The book's cloud-agnostic framework helps you see the bigger picture behind each AWS service — useful for scenario-based exam questions.",
+          free:false
+        }
+      },
+      {
+        title:"Databricks Certified Data Engineer Associate Preparation",
+        instructor:"Derar Alhussein",platform:"Udemy Business",best:true,
+        why:"Best third-party Databricks cert prep course. The free official Databricks Academy Lakehouse course (Phase 3) covers fundamentals — this course fills exam-specific gaps on Delta Lake operations, Unity Catalog and Databricks workflows.",
+        topics:["Delta Lake operations","Unity Catalog & governance","Databricks workflows & jobs","Exam-specific patterns","Practice tests"],
+        color:"#3B82F6",
+        book:{
+          title:"Delta Lake: The Definitive Guide",author:"Denny Lee et al. — FREE PDF on Databricks",
+          how:"Re-read the Delta Lake internals chapters (MERGE, schema evolution, ACID guarantees) specifically in exam prep mode. Free PDF. Focus on sections the exam tests heavily.",
+          free:true
+        }
+      },
+      {
+        title:"Snowflake SnowPro Core Certification Preparation",
+        instructor:"Nikolai Schuler",platform:"Udemy Business",best:true,
+        why:"Schuler's Snowflake masterclass (Phase 3) already prepares you 80% for SnowPro Core. This cert-specific prep closes the remaining exam gaps — exam question patterns, scoring areas and Snowflake governance topics the masterclass covers lightly.",
+        topics:["Exam question patterns","Account management","Security & governance","Performance & cost","Practice tests"],
+        color:"#00C9A7",
+        book:{
+          title:"Snowflake: The Definitive Guide",author:"Joyce Kay Avila — O'Reilly",
+          how:"Re-read the security, governance and performance chapters specifically for SnowPro Core exam prep. These are heavily tested and the book covers them more thoroughly than any course.",
+          free:false
+        }
+      },
+      {
+        title:"DataCamp Data Engineer Associate Certification",
+        instructor:"DataCamp",platform:"DataCamp",best:false,
+        why:"DataCamp's own DE Associate cert validates Python, SQL, data pipeline and warehousing fundamentals through a practical assessment (timed coding + case study). A useful portfolio credential alongside the three cloud certs.",
+        topics:["Python data engineering","SQL assessment","Pipeline design","Data warehousing","Case study project"],
+        color:"#F59E0B",
+        book:{
+          title:"Fluent Python (2nd Edition)",author:"Luciano Ramalho — O'Reilly",
+          how:"Review the Python chapters most relevant to the DataCamp coding assessment — data structures, iterators and error handling. Use as reference for the Python section of the practical exam.",
+          free:false
+        }
+      },
+      {
+        title:"Communicating Technical Concepts to Non-Technical Stakeholders",
+        instructor:"Various",platform:"LinkedIn Learning",best:true,
+        why:"Critical for Barclays LEAD behaviours (Listen, Energise, Align, Develop) and senior DE roles everywhere. Bridges the gap between engineering complexity and business stakeholder conversations — a skill senior DE candidates consistently underestimate.",
+        topics:["Simplifying technical concepts","Stakeholder management","Written communication","Presenting data insights","Executive communication"],
+        color:"#EC4899",
+        book:{
+          title:"The Staff Engineer's Path",author:"Tanya Reilly — O'Reilly",
+          how:"Read cover-to-cover before your first senior interview. The communication and influence chapters directly address what this LinkedIn course teaches — Tanya Reilly explains how senior engineers create impact through communication. One of the most valuable reads in this entire roadmap.",
+          free:false
+        }
+      },
+      {
+        title:"Software Architecture Foundations",
+        instructor:"Mark Richards",platform:"LinkedIn Learning",best:false,
+        why:"Mark Richards is one of the best architecture educators available. Covers architectural patterns, trade-off analysis, ADRs and the architect's role — all relevant for senior DE responsibilities around owning and proposing data platform architecture.",
+        topics:["Architecture patterns","Trade-off analysis","Architecture Decision Records","Microservices vs monolith","Event-driven architecture"],
+        color:"#8B5CF6",
+        book:{
+          title:"Software Architecture: The Hard Parts",author:"Neal Ford et al. — O'Reilly",
+          how:"The best companion to this LinkedIn course. While the course gives you the patterns, this book teaches you how to reason about trade-offs — the actual skill senior DE interviews test. Read alongside the course.",
+          free:false
+        }
+      },
+    ]
+  },
+];
+
+// ── STATS
+const allCourses=PHASES.flatMap(p=>p.courses);
+const bestCount=allCourses.filter(c=>c.best).length;
+const platformCounts={};
+allCourses.forEach(c=>{platformCounts[c.platform]=(platformCounts[c.platform]||0)+1});
+const statsRow=document.getElementById('statsRow');
+[
+  [`${allCourses.length} Total Courses`,"#00C9A7"],
+  [`${bestCount} Best Picks`,"#86efac"],
+  [`${PHASES.length} Phases`,"#3B82F6"],
+  ["18 Months","#8B5CF6"],
+  ["5 Target JDs","#F59E0B"],
+  [`${allCourses.length} Companion Books`,"#EC4899"],
+].forEach(([label,color])=>{
+  const s=document.createElement('span');s.className='stat-pill';
+  s.style.color=color;s.style.borderColor=color+'40';s.textContent=label;
+  statsRow.appendChild(s);
+});
+
+// ── PHASES
+const container=document.getElementById('phasesContainer');
+let courseCounter=0;
+
+PHASES.forEach((phase)=>{
+  const section=document.createElement('div');section.className='phase-section';
+  const bestCount=phase.courses.filter(c=>c.best).length;
+
+  const header=document.createElement('div');
+  header.className='phase-header';header.style.setProperty('--pc',phase.color);
+  const chipsHTML=phase.skills.map(s=>
+    `<span class="chip" style="background:${phase.color}15;color:${phase.color};border-color:${phase.color}30">${s}</span>`
+  ).join('');
+  header.innerHTML=`
+    <div class="ph-row">
+      <div class="ph-left">
+        <div class="ph-icon" style="border-color:${phase.color};color:${phase.color}">${phase.icon}</div>
+        <div>
+          <span class="ph-num" style="color:${phase.color}">PHASE ${phase.id} · ${phase.subtitle}</span>
+          <div class="ph-title">${phase.title}</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-pill" style="color:${phase.color};border-color:${phase.color}40">${phase.courses.length} courses</span>
+        <span class="ph-pill" style="color:#86efac;border-color:#166534">${bestCount} best picks</span>
+        <span class="ph-arrow" style="color:${phase.color}">▾</span>
+      </div>
+    </div>
+    <div class="skill-chips">${chipsHTML}</div>`;
+
+  const panel=document.createElement('div');
+  panel.className='phase-panel';panel.style.borderColor=phase.color;
+
+  const ctx=document.createElement('div');
+  ctx.className='phase-context';
+  ctx.style.cssText=`background:${phase.color}08;color:${phase.color}`;
+  ctx.innerHTML=`💡 <strong>Phase Note:</strong> ${phase.context}`;
+  panel.appendChild(ctx);
+
+  const coursesWrap=document.createElement('div');coursesWrap.className='courses-wrap';
+
+  phase.courses.forEach(c=>{
+    courseCounter++;
+    const pt=PT[c.platform]||PT["Official Docs"];
+    const card=document.createElement('div');
+    card.className='course-card'+(c.best?' best-pick':'');
+    card.style.setProperty('--cc',c.color);
+
+    const topicsHTML=c.topics.map(t=>
+      `<span class="meta-chip" style="background:${c.color}10;color:${c.color};border-color:${c.color}25">${t}</span>`
+    ).join('');
+
+    card.innerHTML=`
+      <div class="course-top">
+        <div class="course-bar" style="background:${c.color}"></div>
+        <div class="course-main">
+          <div class="course-head">
+            <div>
+              <div class="course-title">${c.title}</div>
+              <div class="course-by">${c.instructor} · ${c.platform}</div>
+            </div>
+            <div class="course-badges">
+              <span class="badge ${pt.cls}">${pt.short}</span>
+              ${c.best?'<span class="badge badge-best">★ BEST PICK</span>':'<span class="badge badge-alt">ALTERNATIVE</span>'}
+            </div>
+          </div>
+          <div class="course-why">💡 ${c.why}</div>
+          <div class="course-meta">${topicsHTML}</div>
+        </div>
+      </div>
+      <div class="book-companion" style="border-color:${c.color}30">
+        <div class="bc-header">
+          <span class="bc-icon">📖</span>
+          <span class="bc-label" style="color:${c.color}">Companion Book — Switch Anytime</span>
+        </div>
+        <div class="bc-title">${c.book.title}</div>
+        <div class="bc-author">${c.book.author}</div>
+        <div class="bc-how">${c.book.how}</div>
+        <div class="bc-tags">
+          <span class="bc-tag" style="background:${c.color}10;color:${c.color};border-color:${c.color}30">BOOK</span>
+          ${c.book.free
+            ?'<span class="bc-tag" style="background:#1a3a1a;color:#4ade80;border-color:#166534">🆓 FREE</span>'
+            :'<span class="bc-tag" style="background:#1a1a1a;color:#64748b;border-color:#334155">PAID</span>'}
+        </div>
+      </div>`;
+    coursesWrap.appendChild(card);
+  });
+
+  panel.appendChild(coursesWrap);
+  section.appendChild(header);section.appendChild(panel);
+  container.appendChild(section);
+
+  header.addEventListener('click',()=>{
+    const isOpen=panel.classList.contains('open');
+    panel.classList.toggle('open',!isOpen);
+    header.classList.toggle('open',!isOpen);
+    header.querySelector('.ph-arrow').classList.toggle('open',!isOpen);
+    const icon=header.querySelector('.ph-icon');
+    icon.style.background=!isOpen?phase.color:'transparent';
+    icon.style.color=!isOpen?'#000':phase.color;
+    icon.style.boxShadow=!isOpen?`0 0 16px ${phase.color}60`:'none';
+    header.style.background=!isOpen?`linear-gradient(135deg,${phase.accent}90,#0f172a)`:'var(--surface)';
+    header.style.borderColor=!isOpen?phase.color:'var(--border)';
+    header.style.borderRadius=!isOpen?'8px 8px 0 0':'8px';
+  });
+});
+
+// ── SUMMARY TABLE
+const sumBody=document.getElementById('sumBody');
+let sc=0;
+PHASES.forEach(phase=>{
+  phase.courses.forEach(c=>{
+    sc++;
+    const pt=PT[c.platform]||PT["Official Docs"];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td style="color:${phase.color};font-weight:700">${sc}</td>
+      <td style="color:#f1f5f9;font-weight:600;max-width:280px">${c.title}</td>
+      <td class="hide-m" style="color:var(--muted)">${c.instructor}</td>
+      <td><span class="badge ${pt.cls}" style="font-size:9px">${pt.short}</span></td>
+      <td><span style="color:${phase.color};font-size:10px;letter-spacing:1px">P${phase.id}</span></td>
+      <td>${c.best?'<span style="color:#86efac;font-size:10px">★ BEST</span>':'<span style="color:#64748b;font-size:10px">ALT</span>'}</td>`;
+    sumBody.appendChild(tr);
+  });
+});
+
+// ── PLATFORM GRID
+const platGrid=document.getElementById('platGrid');
+PLATFORMS.forEach(p=>{
+  const card=document.createElement('div');card.className='plat-card';
+  card.style.borderColor=p.border;card.style.background=p.bg+'20';
+  card.innerHTML=`<div class="plat-name" style="color:${p.color}">${p.name}</div><div class="plat-desc">${p.desc}</div>`;
+  platGrid.appendChild(card);
+});
+</script>
+</body>
+</html>
